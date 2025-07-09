@@ -1,0 +1,386 @@
+<html><head><meta charset="utf-8"/><title>Relatório de Testes</title><style type="text/css">:root {
+  --text-primary: #111;
+  --text-secondary: #4f4f4f;
+  --success: #006633;
+  --success-bright: #80ffbf;
+  --danger: #cc071e;
+  --danger-bright: #fbdfe0;
+  --warning: #995c00;
+  --warning-bright: #ffeea8;
+  --panel: #eee;
+  --border: #949494;
+  --disabled: #6b6b6b;
+}
+
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+body {
+  padding: 2rem 1rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+#metadata-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.additional-information-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/** SUMMARY */
+#summary {
+  color: var(--text-primary);
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 0.5rem;
+  background: var(--panel);
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: var(--success);
+  border-left: 0.4rem solid var(--success);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: var(--danger);
+  border-left: 0.4rem solid var(--danger);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-pending {
+  color: var(--warning);
+  border-left: 0.4rem solid var(--warning);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-empty {
+  color: var(--disabled);
+  border-left: 0.4rem solid var(--disabled);
+  margin-bottom: 0.15rem;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: var(--success-bright);
+  color: var(--success);
+}
+.test-result.failed {
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.test-result.pending {
+  background-color: var(--warning-bright);
+  color: var(--warning);
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed var(--danger);
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 1rem;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: var(--panel);
+  color: var(--text-secondary);
+  border: 0.15rem solid;
+  border-color: var(--panel);
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  border-color: var(--border);
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 1rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.85rem;
+}
+.suite-info .suite-time.warn {
+  background-color: var(--danger);
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 1rem;
+  transform: rotate(180deg) translateY(0.15rem);
+}
+.suite-container[open] .suite-info:before {
+  transform: rotate(0deg) translateY(0.15rem);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--panel);
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><main class="jesthtml-content"><header><h1 id="title">Relatório de Testes</h1></header><section id="metadata-container"><div id="timestamp">Started: 2025-06-13 08:38:04</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (19)</div><div class="summary-passed ">19 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (83)</div><div class="summary-passed ">83 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></section><details id="suite-1" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\prompts.test.js</div><div class="suite-time warn">12.522s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">promptsService</div><div class="test-title">deve retornar prompts do usuário</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">promptsService</div><div class="test-title">deve curtir um prompt</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">promptsService</div><div class="test-title">deve remover curtida de um prompt</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">promptsService</div><div class="test-title">deve deletar um prompt</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">promptsService</div><div class="test-title">deve criar um novo prompt</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">promptsService</div><div class="test-title">deve editar um prompt</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">promptsService</div><div class="test-title">deve retornar prompts de um projeto</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div></div></details><details id="suite-2" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\layoutHelpers.test.js</div><div class="suite-time warn">12.388s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve aplicar o layout corretamente</div><div class="test-status">passed</div><div class="test-duration">0.02s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve remover data-sidebar-size no layout horizontal</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve aplicar layout semibox com data-layout-style e data-layout-width</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve aplicar o tema corretamente</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve aplicar tema da sidebar</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve aplicar layout width corretamente</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve aplicar a posição do layout</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve alterar o tema da topbar</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve alterar o tipo de imagem da sidebar</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve alterar o preloader</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve alterar o tamanho da sidebar</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve alterar o estilo da sidebar</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Layout utils - altera atributos do &lt;html&gt;</div><div class="test-title">deve alterar visibilidade da sidebar</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div></div></details><details id="suite-3" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\chat.test.js</div><div class="suite-time warn">12.242s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">chatService</div><div class="test-title">deve listar todos os chats</div><div class="test-status">passed</div><div class="test-duration">0.013s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">chatService</div><div class="test-title">deve enviar uma mensagem e retornar os detalhes do chat</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">chatService</div><div class="test-title">deve deletar um chat e retornar sucesso</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">chatService</div><div class="test-title">deve criar um novo chat</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">chatService</div><div class="test-title">deve retornar os detalhes do chat</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div></div></details><details id="suite-4" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\contract.test.js</div><div class="suite-time warn">12.267s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">contractsServices</div><div class="test-title">deve criar um novo contrato</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">contractsServices</div><div class="test-title">deve retornar um contrato específico</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">contractsServices</div><div class="test-title">deve listar contratos com paginação</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">contractsServices</div><div class="test-title">deve deletar um contrato</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">contractsServices</div><div class="test-title">deve atualizar um contrato</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">contractsServices</div><div class="test-title">deve fazer download do contrato como blob</div><div class="test-status">passed</div><div class="test-duration">0.012s</div></div></div></div></details><details id="suite-5" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\project.test.js</div><div class="suite-time warn">12.537s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve retornar um projeto por ID</div><div class="test-status">passed</div><div class="test-duration">0.017s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve retornar todos os projetos</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve criar um novo projeto</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve editar um projeto</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve retornar usuários com acesso ao projeto</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve convidar usuários para o projeto</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve deletar um projeto</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">projectService</div><div class="test-title">deve remover um usuário do projeto</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div></div></details><details id="suite-6" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\getTokenFromStorage.test.js</div><div class="suite-time">1.098s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">getAccessTokenFromStorage</div><div class="test-title">deve retornar undefined se nenhum token for encontrado</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">getAccessTokenFromStorage</div><div class="test-title">deve retornar token do localStorage se disponível</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">getAccessTokenFromStorage</div><div class="test-title">deve retornar token do sessionStorage se não houver no localStorage</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">isTokenExpired</div><div class="test-title">deve retornar false se o token ainda não expirou</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">isTokenExpired</div><div class="test-title">deve retornar true se o token já expirou</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">isTokenExpired</div><div class="test-title">deve retornar true se não houver token</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div></div></details><details id="suite-7" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\getContratColor.test.js</div><div class="suite-time">1.149s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">getHexContrastColor</div><div class="test-title">deve retornar "black" para cores claras (ex: #ffffff)</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">getHexContrastColor</div><div class="test-title">deve retornar "white" para cores escuras (ex: #000000)</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">getHexContrastColor</div><div class="test-title">deve funcionar com valores hex de 3 dígitos</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">getHexContrastColor</div><div class="test-title">deve retornar "black" para um tom médio como #cccccc</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">getHexContrastColor</div><div class="test-title">deve retornar "white" para um tom escuro como #333333</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">getHexContrastColor</div><div class="test-title">deve lidar corretamente com letras maiúsculas no hex</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div></div></details><details id="suite-8" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\parseJwt.test.js</div><div class="suite-time">1.35s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">parseJwt</div><div class="test-title">deve decodificar o payload corretamente</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">parseJwt</div><div class="test-title">deve lançar erro se o token estiver malformado</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">parseJwt</div><div class="test-title">deve lançar erro se não houver payload</div><div class="test-status">passed</div><div class="test-duration">0.102s</div></div></div></div></details><details id="suite-9" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\api.test.js</div><div class="suite-time">1.477s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">api service</div><div class="test-title">deve configurar a baseURL corretamente</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">api service</div><div class="test-title">deve incluir o token de acesso nos headers da requisição</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">api service</div><div class="test-title">deve atualizar o token em cada requisição com o interceptor</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div></div></details><details id="suite-10" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\customer.test.js</div><div class="suite-time warn">14.054s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">customerService</div><div class="test-title">deve buscar um cliente por ID</div><div class="test-status">passed</div><div class="test-duration">0.017s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">customerService</div><div class="test-title">deve buscar todos os clientes</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">customerService</div><div class="test-title">deve criar um novo cliente</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">customerService</div><div class="test-title">deve deletar um cliente</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">customerService</div><div class="test-title">deve atualizar um cliente</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div></div></details><details id="suite-11" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\auth.test.js</div><div class="suite-time warn">15.057s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">authService</div><div class="test-title">requestPasswordReset deve chamar o endpoint correto com email e retornar detail</div><div class="test-status">passed</div><div class="test-duration">0.013s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">authService</div><div class="test-title">confirmEmail deve chamar o endpoint correto com token e retornar os dados</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">authService</div><div class="test-title">inviteUsers deve chamar o endpoint correto com array de emails</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">authService</div><div class="test-title">signUpOrInWithGoogle deve enviar o token para o endpoint correto</div><div class="test-status">passed</div><div class="test-duration">0.001s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">authService</div><div class="test-title">signUpOrInWithMicrosoft deve enviar o token para o endpoint correto</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">authService</div><div class="test-title">teamsSignin deve enviar o email para o endpoint correto</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div></div></details><details id="suite-12" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\useTimeout.test.js</div><div class="suite-time">2.539s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">useTimeout</div><div class="test-title">chama o callback após o delay</div><div class="test-status">passed</div><div class="test-duration">0.341s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">useTimeout</div><div class="test-title">não chama o callback se delay for null</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">useTimeout</div><div class="test-title">limpa o timeout ao desmontar</div><div class="test-status">passed</div><div class="test-duration">0.006s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">useTimeout</div><div class="test-title">usa o callback mais recente se ele mudar</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div></div><div class="suite-consolelog"><div class="suite-consolelog-header">Console Log</div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\utils\useTimeout.ts:19:29
+    at safelyCallDestroy (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:22971:5)
+    at commitHookEffectListUnmount (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:23139:11)
+    at commitPassiveUnmountInsideDeletedTreeOnFiber (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:25140:11)
+    at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:25087:5)
+    at commitPassiveUnmountEffects_begin (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:24995:11)
+    at commitPassiveUnmountEffects (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:24980:3)
+    at flushPassiveEffectsImpl (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:27077:3)
+    at flushPassiveEffects (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:27023:14)
+    at commitRootImpl (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26974:5)
+    at commitRoot (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26721:5)
+    at performSyncWorkOnRoot (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26156:3)
+    at flushSyncCallbacks (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:12042:22)
+    at flushSync (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26240:7)
+    at ReactDOMRoot.Object.&lt;anonymous&gt;.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:29375:5)
+    at Object.unmount (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:164:12)
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:308:12
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\act-compat.js:48:24
+    at act (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react\cjs\react.development.js:2512:16)
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\act-compat.js:47:25
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:307:28
+    at Array.forEach (&lt;anonymous&gt;)
+    at cleanup (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:303:22)
+    at Object.&lt;anonymous&gt; (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\index.js:28:25)
+    at Promise.then.completed (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\utils.js:391:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\utils.js:316:10)
+    at _callCircusHook (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:181:40)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at _runTest (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:158:5)
+    at _runTestsForDescribeBlock (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:66:9)
+    at _runTestsForDescribeBlock (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:60:9)
+    at run (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:25:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+    at jestAdapter (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+    at runTestInternal (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\runTest.js:389:16)
+    at runTest (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\runTest.js:475:34)
+    at Object.worker (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\testWorker.js:133:12)</pre><pre class="suite-consolelog-item-message">Clear timeout</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\utils\useTimeout.ts:19:29
+    at safelyCallDestroy (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:22971:5)
+    at commitHookEffectListUnmount (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:23139:11)
+    at commitPassiveUnmountInsideDeletedTreeOnFiber (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:25140:11)
+    at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:25087:5)
+    at commitPassiveUnmountEffects_begin (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:24995:11)
+    at commitPassiveUnmountEffects (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:24980:3)
+    at flushPassiveEffectsImpl (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:27077:3)
+    at flushPassiveEffects (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:27023:14)
+    at commitRootImpl (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26974:5)
+    at commitRoot (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26721:5)
+    at performSyncWorkOnRoot (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26156:3)
+    at flushSyncCallbacks (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:12042:22)
+    at flushSync (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26240:7)
+    at ReactDOMRoot.Object.&lt;anonymous&gt;.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:29375:5)
+    at Object.unmount (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:164:12)
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:207:14
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\act-compat.js:48:24
+    at act (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react\cjs\react.development.js:2512:16)
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\act-compat.js:47:25
+    at unmount (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:206:30)
+    at Object.&lt;anonymous&gt; (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\useTimeout.test.js:39:5)
+    at Promise.then.completed (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\utils.js:391:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\utils.js:316:10)
+    at _callCircusTest (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:218:40)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at _runTest (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:155:3)
+    at _runTestsForDescribeBlock (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:66:9)
+    at _runTestsForDescribeBlock (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:60:9)
+    at run (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:25:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+    at jestAdapter (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+    at runTestInternal (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\runTest.js:389:16)
+    at runTest (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\runTest.js:475:34)
+    at Object.worker (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\testWorker.js:133:12)</pre><pre class="suite-consolelog-item-message">Clear timeout</pre></div><div class="suite-consolelog-item"><pre class="suite-consolelog-item-origin">    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\utils\useTimeout.ts:19:29
+    at safelyCallDestroy (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:22971:5)
+    at commitHookEffectListUnmount (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:23139:11)
+    at commitPassiveUnmountInsideDeletedTreeOnFiber (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:25140:11)
+    at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:25087:5)
+    at commitPassiveUnmountEffects_begin (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:24995:11)
+    at commitPassiveUnmountEffects (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:24980:3)
+    at flushPassiveEffectsImpl (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:27077:3)
+    at flushPassiveEffects (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:27023:14)
+    at commitRootImpl (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26974:5)
+    at commitRoot (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26721:5)
+    at performSyncWorkOnRoot (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26156:3)
+    at flushSyncCallbacks (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:12042:22)
+    at flushSync (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:26240:7)
+    at ReactDOMRoot.Object.&lt;anonymous&gt;.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react-dom\cjs\react-dom.development.js:29375:5)
+    at Object.unmount (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:164:12)
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:308:12
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\act-compat.js:48:24
+    at act (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\react\cjs\react.development.js:2512:16)
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\act-compat.js:47:25
+    at C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:307:28
+    at Array.forEach (&lt;anonymous&gt;)
+    at cleanup (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\pure.js:303:22)
+    at Object.&lt;anonymous&gt; (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\@testing-library\react\dist\index.js:28:25)
+    at Promise.then.completed (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\utils.js:391:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\utils.js:316:10)
+    at _callCircusHook (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:181:40)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at _runTest (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:158:5)
+    at _runTestsForDescribeBlock (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:66:9)
+    at _runTestsForDescribeBlock (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:60:9)
+    at run (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\run.js:25:3)
+    at runAndTransformResultsToJestFormat (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+    at jestAdapter (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+    at runTestInternal (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\runTest.js:389:16)
+    at runTest (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\runTest.js:475:34)
+    at Object.worker (C:\Users\Inteli\Documents\modulo_10\kyno-frontend\node_modules\jest-runner\build\testWorker.js:133:12)</pre><pre class="suite-consolelog-item-message">Clear timeout</pre></div></div></details><details id="suite-13" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\search.test.js</div><div class="suite-time">1.411s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">searchService</div><div class="test-title">deve retornar resultados da busca por snippets</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div></div></details><details id="suite-14" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\setLanguageToStorage.test.js</div><div class="suite-time">0.937s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">setLanguageToStorage</div><div class="test-title">deve salvar se ainda não houver idioma salvo</div><div class="test-status">passed</div><div class="test-duration">0.002s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">setLanguageToStorage</div><div class="test-title">não deve sobrescrever se já houver um idioma salvo</div><div class="test-status">passed</div><div class="test-duration"> </div></div></div></div></details><details id="suite-15" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\dummy.test.js</div><div class="suite-time">0.788s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dummy Test</div><div class="test-title">should always pass</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div></div></details><details id="suite-16" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\model.test.js</div><div class="suite-time">1.095s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">modelService</div><div class="test-title">deve listar os modelos disponíveis</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div></div></details><details id="suite-17" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\useInterval.test.js</div><div class="suite-time">2.337s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">useInterval</div><div class="test-title">chama a função repetidamente no intervalo definido</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">useInterval</div><div class="test-title">não chama a função se delay for null</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">useInterval</div><div class="test-title">limpa o intervalo ao desmontar</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div></div></details><details id="suite-18" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\useWindowSize.test.js</div><div class="suite-time">2.283s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">useWindowSize</div><div class="test-title">retorna as dimensões iniciais da janela</div><div class="test-status">passed</div><div class="test-duration">0.027s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">useWindowSize</div><div class="test-title">atualiza quando o tamanho da janela muda</div><div class="test-status">passed</div><div class="test-duration">0.006s</div></div></div></div></details><details id="suite-19" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">C:\Users\Inteli\Documents\modulo_10\kyno-frontend\src\__tests__\knowledge.test.js</div><div class="suite-time">1.996s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">knowledgeService</div><div class="test-title">deve listar as fontes de conhecimento</div><div class="test-status">passed</div><div class="test-duration">0.003s</div></div></div></div></details></main></body></html>
